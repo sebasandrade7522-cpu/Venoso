@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14181f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="TV Abuelo">
+  <title>TV del abuelo</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono-192.png">
+  <link rel="apple-touch-icon" href="icono-180.png">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <form id="entrada" class="entrada" hidden>
+    <h1>TV del abuelo</h1>
+    <label for="pin">PIN de 6 números</label>
+    <input id="pin" inputmode="numeric" autocomplete="current-password" maxlength="6" required>
+    <button class="principal">Entrar</button>
+    <p class="ayuda">Aparece en el celular viejo, en Termux, al iniciar el puente.</p>
+  </form>
+
+  <main id="control" hidden>
+    <header>
+      <div>
+        <h1>TV del abuelo</h1>
+        <p id="estado" role="status">Consultando…</p>
+      </div>
+      <button id="abrirAjustes" class="suave">Ajustes</button>
+    </header>
+
+    <section class="pantalla" aria-label="Pantalla del televisor">
+      <img id="foto" alt="Lo que se ve ahora en el televisor" hidden>
+      <button id="avisoFoto" type="button">Conectando con la cámara…</button>
+    </section>
+
+    <button id="energia" class="energia" type="button">Encender</button>
+
+    <section aria-label="Accesos directos">
+      <div id="accesos" class="accesos"></div>
+    </section>
+
+    <section class="mando" aria-label="Control remoto">
+      <div class="columna">
+        <span>Volumen</span>
+        <button data-tecla="KEY_VOLUP" aria-label="Subir volumen">+</button>
+        <button data-tecla="KEY_VOLDOWN" aria-label="Bajar volumen">−</button>
+      </div>
+      <div class="cruz">
+        <button data-tecla="KEY_UP" class="arriba" aria-label="Arriba">▲</button>
+        <button data-tecla="KEY_LEFT" class="izquierda" aria-label="Izquierda">◀</button>
+        <button data-tecla="KEY_ENTER" class="ok">OK</button>
+        <button data-tecla="KEY_RIGHT" class="derecha" aria-label="Derecha">▶</button>
+        <button data-tecla="KEY_DOWN" class="abajo" aria-label="Abajo">▼</button>
+      </div>
+      <div class="columna">
+        <span>Canal</span>
+        <button data-tecla="KEY_CHUP" aria-label="Canal siguiente">+</button>
+        <button data-tecla="KEY_CHDOWN" aria-label="Canal anterior">−</button>
+      </div>
+    </section>
+
+    <section class="fila" aria-label="Más teclas">
+      <button data-tecla="KEY_RETURN">Atrás</button>
+      <button data-tecla="KEY_HOME">Inicio</button>
+      <button data-tecla="KEY_EXIT">Salir</button>
+      <button data-tecla="KEY_MUTE">Silencio</button>
+      <button data-tecla="KEY_PLAY">Play</button>
+      <button data-tecla="KEY_PAUSE">Pausa</button>
+    </section>
+
+    <form id="formCanal" class="linea">
+      <label for="canal">Ir al canal</label>
+      <input id="canal" inputmode="text" placeholder="10-1" pattern="\d{1,4}(-\d{1,3})?" title="Por ejemplo 10 o 10-1" required>
+      <button>Ir</button>
+    </form>
+    <form id="formTexto" class="linea">
+      <label for="texto">Escribir en el TV</label>
+      <input id="texto" placeholder="Nombre de la película" maxlength="200" required>
+      <button>Enviar</button>
+    </form>
+  </main>
+
+  <dialog id="ajustes">
+    <h2>Televisor</h2>
+    <p id="tvActual"></p>
+    <button id="buscarTV" class="principal">Buscar televisor</button>
+    <div id="hallados" class="lista"></div>
+    <details>
+      <summary>Escribir los datos a mano</summary>
+      <form id="formIP" class="linea"><label for="ip">Dirección IP</label>
+        <input id="ip" placeholder="192.168.1.50" required><button>Emparejar</button></form>
+      <form id="formMAC" class="linea"><label for="mac">MAC para encender</label>
+        <input id="mac" placeholder="A1:B2:C3:D4:E5:F6" required><button>Guardar</button></form>
+    </details>
+
+    <h2>Accesos directos</h2>
+    <div id="misAccesos" class="lista"></div>
+    <button id="verApps">Agregar una app del televisor</button>
+    <div id="apps" class="lista"></div>
+    <details>
+      <summary>Agregar un canal u otra cosa</summary>
+      <form id="formAcceso" class="apilado">
+        <label>Nombre <input name="nombre" maxlength="40" placeholder="Caracol" required></label>
+        <label>Tipo
+          <select name="tipo">
+            <option value="canal">Canal</option>
+            <option value="app">ID de aplicación</option>
+            <option value="teclas">Secuencia de teclas</option>
+          </select>
+        </label>
+        <label>Valor <input name="valor" placeholder="10-1" required></label>
+        <p class="ayuda">Secuencia de ejemplo: HOME RIGHT RIGHT ENTER</p>
+        <button>Agregar</button>
+      </form>
+    </details>
+    <button id="cerrarAjustes" class="principal">Listo</button>
+  </dialog>
+
+  <p id="mensaje" role="alert" hidden></p>
+  <script type="module" src="control.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "tv-abuelo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Control remoto a distancia, con vista de la pantalla, para un televisor Samsung",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": { "ws": "^8.18.0" }
+}

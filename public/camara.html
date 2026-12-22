@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Cámara del televisor</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <form id="entrada" class="entrada" hidden>
+    <h1>Cámara del televisor</h1>
+    <label for="pin">PIN de 6 números</label>
+    <input id="pin" inputmode="numeric" autocomplete="current-password" maxlength="6" required>
+    <button class="principal">Entrar</button>
+  </form>
+  <main id="camara" class="camara" hidden>
+    <video id="video" muted playsinline hidden></video>
+    <p id="estadoCamara">Preparando…</p>
+    <button id="probar">Ver para acomodar la cámara</button>
+    <p class="ayuda">Deja esta página abierta y el celular conectado al cargador. La cámara solo se enciende cuando alguien está mirando.</p>
+  </main>
+  <p id="mensaje" role="alert" hidden></p>
+  <script type="module" src="camara.js"></script>
+</body>
+</html>
